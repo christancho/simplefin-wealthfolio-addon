@@ -254,9 +254,8 @@ describe('runReconciliation', () => {
     host.api.activities.search = vi.fn(async (_p: number, _s: number, filters: { activityTypes: string }) => {
       if (filters.activityTypes === 'CREDIT') return { data: [cardActivity()], meta: { totalRowCount: 1 } };
       return {
-        // `date` is typed as `Date`, but the live host actually serialises it as an ISO string —
-        // this cast preserves that real runtime shape while satisfying the SDK's fixture typing.
-        data: [withdrawalActivity({ date: '2025-07-30T00:00:00+00:00' as unknown as Date })], // 7 days before the card credit
+        // SDK 3.14 types `date` as the ISO string the host actually sends.
+        data: [withdrawalActivity({ date: '2025-07-30T00:00:00+00:00' })], // 7 days before the card credit
         meta: { totalRowCount: 1 },
       };
     }) as never;
